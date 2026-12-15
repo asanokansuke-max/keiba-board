@@ -1,6 +1,6 @@
 // オフラインでも画面の形だけは出せるように、画面のファイルを覚えておく（通信できるときは常に最新を使う）
-const CACHE = 'keiba-board-202612150529';
-const SHELL = ['./', './index.html', './style.css', './app.js?v=202612150529', './loader.js', './config.js', './manifest.webmanifest', './icons/icon-192.png'];
+const CACHE = 'keiba-board-202612150555';
+const SHELL = ['./', './index.html', './style.css', './app.js?v=202612150555', './loader.js', './config.js', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
