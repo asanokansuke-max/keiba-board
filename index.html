@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>競馬予想ボード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=202612150419">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="予想ボード">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/" class="brand" aria-label="予想ボード トップへ">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="currentColor" d="M37.5 4.5 35 13C27 15 21 20.5 17 27.5L9.8 38.6c-1.7 2.6-1.1 6 1.4 7.8l1.2.9c2.5 1.8 6 1.4 8-.9l5.4-6.2c2.6-.5 5-1.8 6.8-3.8l.4 7.6c.3 6.3-2.6 11-6.4 15h28c2-7.4 2.3-15.2.3-22.4-1.8-6.6-4.8-12.4-9.6-17.2l.4-9.4-3.6 4.8c-1-.4-2-.7-3-.9z"/><path fill="currentColor" d="M43.8 13.4 49 12l-2 4.6 5.4.4-3.4 4.4 5.2 1.6-4 3.4 4.8 2.6-4.2 2.4L48 36z"/><circle cx="29" cy="23" r="2.6" class="logo-eye"/><circle cx="14.2" cy="41.6" r="1.4" class="logo-eye"/></svg></span>
+    <span class="brand-text"><b>予想ボード</b><small>KEIBA BOARD</small></span>
+  </a>
+  <span class="page-title" id="page-title"></span>
+  <button id="menu-btn" class="menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer" hidden>
+    <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+</header>
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-back" data-close></div>
+  <nav class="drawer-panel" aria-label="メニュー">
+    <div class="drawer-head">
+      <span class="me-big" id="me-big"></span>
+      <span class="me-info"><b id="me-name"></b><small id="me-role"></small></span>
+      <button class="icon-btn" data-close aria-label="メニューを閉じる">×</button>
+    </div>
+    <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><span>レース</span><small>開催日・出馬表・予想</small></a>
+    <a href="#/rank" data-nav="rank"><svg viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4m-5-17h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3"/></svg><span>ランキング</span><small>回収率・収支・的中率</small></a>
+    <a href="#/admin" data-nav="admin" id="nav-admin" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>管理</span><small>取得ログ・メンバー</small></a>
+    <div class="drawer-sep"></div>
+    <button id="logout" class="drawer-item"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>ログアウト</span></button>
+    <p class="drawer-foot" id="drawer-foot">競馬予想ボード</p>
+  </nav>
+</div>
+<main id="app"><p class="muted center" id="boot-loading">読み込み中…</p></main>
+<div id="toast" role="status"></div>
+<div id="busy-pop" role="status" aria-live="polite"><i class="spin" aria-hidden="true"></i><span>通信中…</span></div>
+<div id="progress" aria-hidden="true"><i></i></div>
+<script>window.KB_BUILD = '202612150419';</script>
+<script src="config.js?v=202612150419"></script>
+<script src="loader.js?v=202612150419"></script>
+</body>
+</html>
